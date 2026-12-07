@@ -1,0 +1,1119 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #080706;
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.header {
+    width: 100%;
+    padding: 25px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 10;
+}
+
+.logo {
+    font-family: 'Cinzel', serif;
+    font-size: 25px;
+    font-weight: 800;
+    color: #fff;
+    text-decoration: none;
+    letter-spacing: 3px;
+}
+
+.logo span {
+    color: #c49a52;
+}
+
+.navbar {
+    display: flex;
+    gap: 35px;
+}
+
+.navbar a {
+    color: #ddd;
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+.navbar a:hover {
+    color: #d5ad69;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+    min-height: 100vh;
+    width: 100%;
+    padding: 130px 8% 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(111, 75, 29, 0.18),
+            transparent 65%
+        ),
+        #080706;
+}
+
+/* =========================
+   TITLE
+========================= */
+
+.hero-title {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.hero-title > p:first-child {
+    color: #c49a52;
+    font-size: 11px;
+    letter-spacing: 5px;
+    margin-bottom: 15px;
+}
+
+.hero-title h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(35px, 5vw, 65px);
+    font-weight: 700;
+    letter-spacing: 5px;
+}
+
+.hero-title h1 span {
+    color: #c49a52;
+}
+
+.hero-title .subtitle {
+    color: #aaa;
+    font-size: 13px;
+    margin-top: 15px;
+    letter-spacing: 2px;
+}
+
+/* =========================
+   CAROUSEL
+========================= */
+
+.carousel-container {
+    width: 100%;
+    max-width: 1200px;
+}
+
+.carousel {
+    display: flex;
+    align-items: stretch;
+    gap: 15px;
+    width: 100%;
+    height: 480px;
+}
+
+/* =========================
+   CAROUSEL CARD
+========================= */
+
+.carousel-card {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+
+    background-image:
+        linear-gradient(
+            to top,
+            rgba(0, 0, 0, 0.95),
+            rgba(0, 0, 0, 0.05) 75%
+        ),
+        var(--card-image);
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    border: 1px solid rgba(198, 157, 89, 0.2);
+
+    transition:
+        flex 0.8s cubic-bezier(0.25, 0.8, 0.25, 1),
+        background-position 0.8s ease,
+        border 0.5s ease;
+}
+
+/* KARTU AKTIF */
+
+.carousel-card.active {
+    flex: 5;
+    border: 1px solid #c49a52;
+}
+
+/* EFEK HOVER */
+
+.carousel-card:not(.active):hover {
+    border-color: rgba(196, 154, 82, 0.7);
+}
+
+/* =========================
+   CARD CONTENT
+========================= */
+
+.card-content {
+    position: absolute;
+    left: 35px;
+    bottom: 35px;
+    width: calc(100% - 70px);
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(25px);
+
+    transition:
+        opacity 0.4s ease,
+        transform 0.5s ease,
+        visibility 0.4s;
+}
+
+.carousel-card.active .card-content {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    transition-delay: 0.25s;
+}
+
+.card-number {
+    display: block;
+    font-family: 'Cinzel', serif;
+    color: #d5ad69;
+    font-size: 14px;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.card-content h2 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(25px, 3vw, 42px);
+    margin-bottom: 12px;
+}
+
+.card-content p {
+    color: #ddd;
+    font-size: 13px;
+    line-height: 1.8;
+    max-width: 450px;
+    margin-bottom: 25px;
+}
+
+/* =========================
+   LEARN MORE
+========================= */
+
+.learn-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 25px;
+
+    color: #d5ad69;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+
+    padding-bottom: 8px;
+    border-bottom: 1px solid #c49a52;
+
+    transition: 0.3s;
+}
+
+.learn-more span {
+    font-size: 18px;
+    transition: transform 0.3s;
+}
+
+.learn-more:hover {
+    color: #fff;
+}
+
+.learn-more:hover span {
+    transform: translateX(7px);
+}
+
+/* =========================
+   CAROUSEL CONTROLS
+========================= */
+
+.carousel-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 35px;
+    margin-top: 30px;
+}
+
+.arrow {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+
+    border: 1px solid rgba(196, 154, 82, 0.6);
+    background: transparent;
+    color: #d5ad69;
+
+    font-size: 23px;
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.arrow:hover {
+    background: #c49a52;
+    color: #080706;
+}
+
+.carousel-indicators {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+}
+
+.current-slide {
+    color: #d5ad69;
+}
+
+.total-slides {
+    color: #777;
+}
+
+.indicator-line {
+    width: 55px;
+    height: 1px;
+    background: #777;
+}
+
+/* =========================
+   ABOUT
+========================= */
+
+.about {
+    min-height: 300px;
+    padding: 80px 20px;
+    text-align: center;
+    background: #100d09;
+}
+
+.about > p:first-child {
+    color: #c49a52;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+}
+
+.about h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.about p:last-child {
+    color: #aaa;
+    font-size: 13px;
+}
+
+/* =========================
+   RESPONSIVE TABLET
+========================= */
+
+@media (max-width: 900px) {
+    .hero {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    .carousel {
+        height: 420px;
+    }
+
+    .carousel-card.active {
+        flex: 4;
+    }
+
+    .card-content {
+        left: 20px;
+        bottom: 25px;
+        width: calc(100% - 40px);
+    }
+}
+
+/* =========================
+   RESPONSIVE MOBILE
+========================= */
+
+@media (max-width: 600px) {
+    .header {
+        padding: 20px 5%;
+    }
+
+    .logo {
+        font-size: 19px;
+    }
+
+    .navbar {
+        gap: 15px;
+    }
+
+    .navbar a {
+        font-size: 10px;
+    }
+
+    .hero {
+        min-height: 100svh;
+        padding: 110px 5% 50px;
+    }
+
+    .hero-title {
+        margin-bottom: 35px;
+    }
+
+    .hero-title > p:first-child {
+        font-size: 9px;
+        letter-spacing: 3px;
+    }
+
+    .hero-title h1 {
+        font-size: 32px;
+        letter-spacing: 2px;
+    }
+
+    .hero-title .subtitle {
+        font-size: 10px;
+    }
+
+    .carousel {
+        height: 430px;
+        gap: 7px;
+    }
+
+    .carousel-card {
+        border-radius: 8px;
+    }
+
+    .carousel-card.active {
+        flex: 5;
+    }
+
+    .card-content {
+        left: 15px;
+        bottom: 20px;
+        width: calc(100% - 30px);
+    }
+
+    .card-content h2 {
+        font-size: 22px;
+    }
+
+    .card-content p {
+        font-size: 10px;
+        line-height: 1.6;
+    }
+
+    .card-number {
+        font-size: 11px;
+    }
+
+    .learn-more {
+        font-size: 9px;
+        gap: 12px;
+    }
+
+    .arrow {
+        width: 40px;
+        height: 40px;
+        font-size: 19px;
+    }
+
+    .carousel-controls {
+        gap: 20px;
+    }
+
+    .about h2 {
+        font-size: 23px;
+    }
+}
+/* PERBAIKAN POSISI GAMBAR TOPENG */
+.carousel-card {
+    background-position: center 30%;
+}
+
+.carousel-card.active {
+    background-position: center 25%;
+}
+/* GAMBAR KARTU UTAMA */
+.carousel-card.active {
+    background-size: auto 100%;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-color: #17130e;
+}
+/* =========================
+   CINEMATIC CARD ANIMATION
+========================= */
+
+.carousel-card {
+    transition:
+        flex 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+        border 0.5s ease,
+        filter 0.5s ease;
+}
+
+.carousel-card:not(.active) {
+    filter: brightness(0.65);
+}
+
+.carousel-card.active {
+    filter: brightness(1);
+}
+
+/* ANIMASI TEKS */
+
+.carousel-card.active .card-content > * {
+    animation: textReveal 0.7s ease both;
+}
+
+.carousel-card.active .card-number {
+    animation-delay: 0.15s;
+}
+
+.carousel-card.active h2 {
+    animation-delay: 0.25s;
+}
+
+.carousel-card.active p {
+    animation-delay: 0.35s;
+}
+
+.carousel-card.active .learn-more {
+    animation-delay: 0.45s;
+}
+
+@keyframes textReveal {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =================================
+   DETAIL PAGE - TOPENG RAMA
+================================= */
+
+.detail-header {
+    width: 100%;
+    padding: 25px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #080706;
+}
+
+.detail-logo {
+    font-family: 'Cinzel', serif;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    color: white;
+    text-decoration: none;
+}
+
+.detail-logo span {
+    color: #c49a52;
+}
+
+.back-link {
+    color: #c49a52;
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 2px;
+    transition: 0.3s;
+}
+
+.back-link:hover {
+    color: white;
+}
+
+/* HERO */
+
+.detail-hero {
+    min-height: 620px;
+    padding: 70px 10%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 60px;
+
+    background:
+        radial-gradient(
+            ellipse at 30% 50%,
+            rgba(139, 91, 37, 0.2),
+            transparent 60%
+        ),
+        #100d09;
+}
+
+.detail-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.detail-image img {
+    width: 100%;
+    max-width: 440px;
+    height: 480px;
+    object-fit: contain;
+    filter: drop-shadow(0 20px 35px rgba(0,0,0,0.7));
+}
+
+.detail-heading > p:first-child {
+    color: #c49a52;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+.detail-heading h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(55px, 7vw, 90px);
+    line-height: 1.1;
+    letter-spacing: 3px;
+}
+
+.detail-heading h1 span {
+    color: #c49a52;
+}
+
+.detail-line {
+    width: 90px;
+    height: 2px;
+    background: #c49a52;
+    margin: 30px 0;
+}
+
+.detail-subtitle {
+    color: #ccc;
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+/* DESCRIPTION */
+
+.detail-description {
+    padding: 110px 15%;
+    background: #080706;
+}
+
+.section-label {
+    color: #c49a52;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+}
+
+.detail-description h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 38px;
+    margin-bottom: 35px;
+}
+
+.detail-description p {
+    color: #bdb8b0;
+    font-size: 14px;
+    line-height: 2;
+    text-align: justify;
+    margin-bottom: 20px;
+    max-width: 900px;
+}
+
+/* PHILOSOPHY */
+
+.detail-philosophy {
+    padding: 100px 12%;
+    background: #15110c;
+}
+
+.philosophy-heading {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.philosophy-heading > p {
+    color: #c49a52;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+}
+
+.philosophy-heading h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 38px;
+}
+
+.philosophy-list {
+    max-width: 850px;
+    margin: auto;
+}
+
+.philosophy-item {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    padding: 25px 10px;
+    border-bottom: 1px solid rgba(196,154,82,0.25);
+}
+
+.philosophy-item span {
+    color: #c49a52;
+    font-family: 'Cinzel', serif;
+    font-size: 20px;
+}
+
+.philosophy-item p {
+    color: #ddd;
+    font-size: 14px;
+}
+
+/* BOTTOM NAVIGATION */
+
+.detail-navigation {
+    padding: 45px 20px;
+    text-align: center;
+    background: #080706;
+}
+
+.detail-navigation a {
+    color: #c49a52;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.detail-navigation a:hover {
+    color: white;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .detail-header {
+        padding: 20px 5%;
+    }
+
+    .detail-hero {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding: 50px 7%;
+        text-align: center;
+    }
+
+    .detail-image img {
+        height: 350px;
+    }
+
+    .detail-heading h1 {
+        font-size: 55px;
+    }
+
+    .detail-line {
+        margin: 20px auto;
+    }
+
+    .detail-description {
+        padding: 75px 8%;
+    }
+
+    .detail-description h2 {
+        font-size: 29px;
+    }
+
+    .detail-description p {
+        font-size: 13px;
+    }
+
+    .detail-philosophy {
+        padding: 75px 8%;
+    }
+
+    .philosophy-heading h2 {
+        font-size: 29px;
+    }
+
+    .philosophy-item {
+        gap: 20px;
+    }
+}
+/* =================================
+   CINEMATIC OPENING INTRO
+================================= */
+
+.intro-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: #090806;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    transition: opacity 1s ease, visibility 1s ease;
+}
+
+.intro-screen.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.intro-content {
+    padding: 20px;
+    animation: introAppear 1.5s ease forwards;
+}
+
+.intro-subtitle {
+    display: block;
+    color: #b99a62;
+    font-size: 11px;
+    letter-spacing: 6px;
+    margin-bottom: 22px;
+    opacity: 0;
+    animation: introText 1s ease 0.4s forwards;
+}
+
+.intro-content h1 {
+    color: #e8d5ad;
+    font-family: 'Cinzel', serif;
+    font-size: clamp(30px, 6vw, 75px);
+    letter-spacing: 8px;
+    opacity: 0;
+    animation: introText 1s ease 0.8s forwards;
+}
+
+.intro-line {
+    width: 0;
+    height: 2px;
+    background: #b99a62;
+    margin: 25px auto;
+    animation: lineExpand 1.2s ease 1.3s forwards;
+}
+
+.intro-content p {
+    color: #aaa08e;
+    font-size: 13px;
+    letter-spacing: 4px;
+    opacity: 0;
+    animation: introText 1s ease 1.6s forwards;
+}
+
+@keyframes introText {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes lineExpand {
+    from {
+        width: 0;
+    }
+    to {
+        width: 180px;
+    }
+}
+
+@keyframes introAppear {
+    from {
+        transform: scale(1.05);
+    }
+    to {
+        transform: scale(1);
+    }
+}
+
+@media (max-width: 600px) {
+    .intro-content h1 {
+        letter-spacing: 3px;
+    }
+
+    .intro-subtitle {
+        letter-spacing: 3px;
+    }
+}
+.intro-screen {
+    transition: opacity 1s ease, visibility 1s ease;
+}
+/* ==============================
+   INDEX PAGE ENTRANCE ANIMATION
+============================== */
+
+/* HEADER */
+.header {
+    animation: headerReveal 1s ease 3.5s both;
+}
+
+/* JUDUL HERO */
+.hero-title {
+    animation: titleReveal 1.2s ease 3.7s both;
+}
+
+/* CAROUSEL */
+.carousel-card {
+    animation: cardReveal 1s ease both;
+}
+
+.carousel-card:nth-child(1) {
+    animation-delay: 3.8s;
+}
+
+.carousel-card:nth-child(2) {
+    animation-delay: 4s;
+}
+
+.carousel-card:nth-child(3) {
+    animation-delay: 4.2s;
+}
+
+.carousel-card:nth-child(4) {
+    animation-delay: 4.4s;
+}
+
+.carousel-card:nth-child(5) {
+    animation-delay: 4.6s;
+}
+
+/* TOMBOL NAVIGASI */
+.carousel-controls {
+    animation: controlsReveal 1s ease 4.8s both;
+}
+
+/* KEYFRAMES */
+@keyframes headerReveal {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes titleReveal {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+        filter: blur(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+@keyframes cardReveal {
+    from {
+        opacity: 0;
+        transform: translateY(50px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes controlsReveal {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =================================
+   DETAIL PAGE ENTRANCE ANIMATION
+================================= */
+
+/* GAMBAR TOPENG */
+.detail-image {
+    animation: detailImageReveal 1.3s ease both;
+}
+
+/* JUDUL */
+.detail-heading {
+    animation: detailTextReveal 1s ease 0.3s both;
+}
+
+/* DESKRIPSI */
+.detail-description {
+    animation: sectionReveal 1s ease 0.5s both;
+}
+
+/* JUDUL FILOSOFI */
+.philosophy-heading {
+    animation: sectionReveal 1s ease 0.3s both;
+}
+
+/* ITEM FILOSOFI */
+.philosophy-item {
+    animation: philosophyReveal 0.8s ease both;
+}
+
+.philosophy-item:nth-child(1) {
+    animation-delay: 0.4s;
+}
+
+.philosophy-item:nth-child(2) {
+    animation-delay: 0.6s;
+}
+
+.philosophy-item:nth-child(3) {
+    animation-delay: 0.8s;
+}
+
+.philosophy-item:nth-child(4) {
+    animation-delay: 1s;
+}
+
+/* NAVIGASI BAWAH */
+.detail-navigation {
+    animation: sectionReveal 1s ease 0.5s both;
+}
+
+/* KEYFRAMES */
+
+@keyframes detailImageReveal {
+    from {
+        opacity: 0;
+        transform: translateX(-60px) scale(0.9);
+        filter: blur(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+@keyframes detailTextReveal {
+    from {
+        opacity: 0;
+        transform: translateX(60px);
+        filter: blur(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+        filter: blur(0);
+    }
+}
+
+@keyframes sectionReveal {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes philosophyReveal {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =================================
+   STORIES BEHIND THE MASK ANIMATION
+================================= */
+
+.about > p:first-child,
+.about h2,
+.about p:last-child {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: all 0.9s ease;
+}
+
+.about.show > p:first-child {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.1s;
+}
+
+.about.show h2 {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.3s;
+}
+
+.about.show p:last-child {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.5s;
+}
